@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MANE GROUP VR</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <style>
+    body { margin:0; font-family:Arial; background:#080b13; color:white; }
+    header { padding:16px; background:#111827; color:#e9c47a; }
+    h2 { margin:4px 0; }
+    .panel { padding:14px; }
+    button {
+      padding:10px; margin:3px; border:1px solid #c9a45c;
+      border-radius:7px; background:#171e2b; color:white;
+    }
+    button:focus { background:#b58a3b; }
+    #floors { display:grid; grid-template-columns:repeat(4,1fr); }
+    #info { color:#e9c47a; padding:10px; }
+    a-scene { height:55vh; width:100%; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>♛ MANE GROUP</h2>
+  PREMIUM RESIDENCES | PUNE
+</header>
+
+<a-scene embedded vr-mode-ui="enabled: true"
+         background="color: #101a30">
+  <a-sky color="#263b58"></a-sky>
+
+  <a-plane rotation="-90 0 0" width="40" height="40"
+           color="#303b35"></a-plane>
+
+  <a-box position="0 0.2 0" width="9" height="0.4"
+         depth="8" color="#b18a4b"></a-box>
+
+  <a-entity id="tower"></a-entity>
+
+  <a-camera position="13 12 20"
+            look-controls="enabled: true">
+  </a-camera>
+
+  <a-light type="ambient" intensity="1"></a-light>
+  <a-light type="directional" position="5 15 10"
+           intensity="2"></a-light>
+</a-scene>
+
+<div class="panel">
+  <h3>Explore Your Building</h3>
+  <p>Select Floor</p>
+  <div id="floors"></div>
+
+  <div id="info">Selected: Floor 01</div>
+  <p>Select Apartment</p>
+  <button onclick="selectFlat('A')">Flat A</button>
+  <button onclick="selectFlat('B')">Flat B</button>
+  <button onclick="selectFlat('C')">Flat C</button>
+  <button onclick="selectFlat('D')">Flat D</button>
+
+  <p id="flat">2 BHK – Sample Flat A</p>
+  <button onclick="enterVR()">ENTER VR MODE</button>
+</div>
+
+<script>
+const tower = document.getElementById("tower");
+const floors = document.getElementById("floors");
+
+for(let i=1; i<=22; i++){
+  const y = 0.5 + i*0.65;
+
+  const floor = document.createElement("a-box");
+  floor.setAttribute("position", `0 ${y} 0`);
+  floor.setAttribute("width","7");
+  floor.setAttribute("height","0.58");
+  floor.setAttribute("depth","6");
+  floor.setAttribute("color", i%2 ? "#343b48" : "#55505a");
+  tower.appendChild(floor);
+
+  const balcony = document.createElement("a-box");
+  balcony.setAttribute("position", `0 ${y+0.1} 3.05`);
+  balcony.setAttribute("width","7.2");
+  balcony.setAttribute("height","0.12");
+  balcony.setAttribute("depth","0.3");
+  balcony.setAttribute("color","#c49a50");
+  tower.appendChild(balcony);
+
+  const btn = document.createElement("button");
+  btn.textContent = "F" + i;
+  btn.onclick = () => {
+    document.getElementById("info").textContent =
+      "Selected: Floor " + String(i).padStart(2,"0");
+  };
+  floors.appendChild(btn);
+}
+
+function selectFlat(letter){
+  document.getElementById("flat").textContent =
+    "2 BHK – Sample Flat " + letter;
+}
+
+function enterVR(){
+  const scene = document.querySelector("a-scene");
+  if(scene && scene.enterVR) scene.enterVR();
+}
+</script>
+
+</body>
+</html>
